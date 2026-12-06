@@ -136,6 +136,7 @@ contract BrickLayerAsset is
     function updateValuation(uint256 tokenId, uint256 newValuation) 
         public 
         onlyRole(UPDATER_ROLE) 
+        whenNotPaused
     {
         require(_exists(tokenId), "Token does not exist");
         require(newValuation > 0, "Valuation must be > 0");
@@ -161,6 +162,7 @@ contract BrickLayerAsset is
     function updateCondition(uint256 tokenId, AssetCondition newCondition) 
         public 
         onlyRole(UPDATER_ROLE) 
+        whenNotPaused
     {
         require(_exists(tokenId), "Token does not exist");
 
@@ -179,6 +181,7 @@ contract BrickLayerAsset is
     function addAssetImage(uint256 tokenId, string memory imageHash) 
         public 
         onlyRole(UPDATER_ROLE) 
+        whenNotPaused
     {
         require(_exists(tokenId), "Token does not exist");
         
@@ -194,6 +197,7 @@ contract BrickLayerAsset is
     function verifyAsset(uint256 tokenId) 
         public 
         onlyRole(VERIFIER_ROLE) 
+        whenNotPaused
     {
         require(_exists(tokenId), "Token does not exist");
         
@@ -211,7 +215,7 @@ contract BrickLayerAsset is
         uint256 newValuation,
         AssetCondition newCondition,
         string memory newDocumentHash
-    ) public onlyRole(UPDATER_ROLE) {
+    ) public onlyRole(UPDATER_ROLE) whenNotPaused {
         require(_exists(tokenId), "Token does not exist");
         
         DynamicAssetData storage asset = assetData[tokenId];
