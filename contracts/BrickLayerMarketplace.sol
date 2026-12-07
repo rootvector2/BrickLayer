@@ -135,6 +135,20 @@ contract BrickLayerMarketplace is ReentrancyGuard, Pausable, Ownable {
             "Marketplace not approved"
         );
 
+        // The caller owns the token now, so a listing still open for it
+        // (an earlier one by this seller, or a previous owner's) is stale
+        // and must not stay purchasable at its old price.
+        uint256 previousId = nftToListing[nftContract][tokenId];
+        Listing storage previous = listings[previousId];
+        if (
+            previous.isActive &&
+            previous.nftContract == nftContract &&
+            previous.tokenId == tokenId
+        ) {
+            previous.isActive = false;
+            emit ListingCancelled(previousId, nftContract, tokenId);
+        }
+
         uint256 listingId = _listingIdCounter.current();
         _listingIdCounter.increment();
 
