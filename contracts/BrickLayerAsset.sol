@@ -101,8 +101,6 @@ contract BrickLayerAsset is
         uint256 tokenId = _tokenIdCounter.current();
         _tokenIdCounter.increment();
 
-        _safeMint(to, tokenId);
-
         // Initialize dynamic asset data
         string[] memory images = new string[](1);
         images[0] = imageHash;
@@ -125,6 +123,8 @@ contract BrickLayerAsset is
             price: valuationUSD,
             timestamp: block.timestamp
         }));
+
+        _safeMint(to, tokenId);
 
         emit AssetMinted(tokenId, to, assetType);
         return tokenId;
